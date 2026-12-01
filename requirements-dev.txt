@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=7.4
+reportlab>=4.0
+pypdf>=4.0

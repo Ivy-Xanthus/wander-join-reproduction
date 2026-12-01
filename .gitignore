@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+pdf-qa/
+reports/pdf-qa/
+# 默认提交小型数据、实验 CSV 和图；大型临时数据库不提交。
+*.db
+*.sqlite
+.DS_Store

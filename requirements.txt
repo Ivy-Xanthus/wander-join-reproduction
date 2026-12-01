@@ -1,0 +1,4 @@
+# 核心随机游走仅使用 Python 标准库；以下依赖用于实验表格和绘图。
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7

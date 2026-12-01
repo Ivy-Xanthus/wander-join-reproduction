@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wander-join-reproduction"
+version = "1.0.0"
+description = "SIGMOD 2016 Wander Join 核心算法的 Python 教学复现"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Wander Join Reproduction Contributors"}]
+dependencies = []
+
+[project.optional-dependencies]
+evaluation = ["numpy>=1.24", "pandas>=2.0", "matplotlib>=3.7"]
+dev = ["pytest>=7.4", "reportlab>=4.0", "pypdf>=4.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
