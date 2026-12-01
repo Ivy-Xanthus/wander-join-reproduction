@@ -51,7 +51,6 @@ wander-join-reproduction/
 │   ├── report.md             # 中文报告源文
 │   ├── build_report.py       # ReportLab PDF 构建脚本
 │   └── Wander_Join_复现报告.pdf
-├── references/sigmod16.pdf   # 作者公开的原论文，便于核对
 ├── requirements.txt          # 实验依赖
 ├── requirements-dev.txt      # 测试和报告依赖
 └── pyproject.toml            # 可编辑安装与 pytest 配置
