@@ -1,0 +1,5 @@
+﻿plan,exact_count,expected_count,count_abs_error,exact_sum,expected_sum,sum_abs_error,exact_success_probability
+R0 -> R1 -> R2,3,3.0,0.0,14.0,14.0,0.0,0.3333333333333333
+R1 -> R0 -> R2,3,3.0,0.0,14.0,14.0,0.0,0.5
+R1 -> R2 -> R0,3,3.0,0.0,14.0,14.0,0.0,0.5
+R2 -> R1 -> R0,3,3.0,0.0,14.0,14.0,0.0,0.5

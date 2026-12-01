@@ -1,0 +1,160 @@
+{
+  "configuration": {
+    "quick": false,
+    "python": "3.12.16 (main, Nov 24 2026, 16:59:49) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "seed_policy": "各实验固定种子，详见源代码"
+  },
+  "stage_seconds": [
+    {
+      "stage": "E1 穷举无偏性",
+      "seconds": 0.006914400000823662
+    },
+    {
+      "stage": "E2 Monte Carlo",
+      "seconds": 5.5136965999990935
+    },
+    {
+      "stage": "E3 收敛对比",
+      "seconds": 0.6323870999985957
+    },
+    {
+      "stage": "E4 规模扩展性",
+      "seconds": 6.00535850000233
+    },
+    {
+      "stage": "E5 计划优化",
+      "seconds": 0.7046356999999261
+    },
+    {
+      "stage": "E6 TPC-H 与分组",
+      "seconds": 0.9445071000009193
+    }
+  ],
+  "e1_max_expected_count_error": 0.0,
+  "e1_max_expected_sum_error": 0.0,
+  "e2": [
+    {
+      "aggregate": "avg",
+      "repeats": 240,
+      "walks_each": 3000,
+      "truth": 50.32488114104596,
+      "mean_estimate": 50.34345468777188,
+      "relative_bias": 0.00036907283842090114,
+      "rmse": 0.6856687417257642,
+      "mean_relative_error": 0.011007970801279772,
+      "ci_coverage": 0.9541666666666667,
+      "nominal_coverage": 0.95
+    },
+    {
+      "aggregate": "count",
+      "repeats": 240,
+      "walks_each": 3000,
+      "truth": 5048.0,
+      "mean_estimate": 5051.575555555555,
+      "relative_bias": 0.0007083113224159062,
+      "rmse": 76.3407623750253,
+      "mean_relative_error": 0.011817441450959691,
+      "ci_coverage": 0.9375,
+      "nominal_coverage": 0.95
+    },
+    {
+      "aggregate": "sum",
+      "repeats": 240,
+      "walks_each": 3000,
+      "truth": 254040.0,
+      "mean_estimate": 254308.75055555554,
+      "relative_bias": 0.0010579064539267913,
+      "rmse": 4914.342465560857,
+      "mean_relative_error": 0.015685008047726486,
+      "ci_coverage": 0.95,
+      "nominal_coverage": 0.95
+    }
+  ],
+  "e3_final_wander": {
+    "method": "Wander Join",
+    "budget": 40000,
+    "budget_unit": "walks",
+    "elapsed_seconds": 0.3047514999998384,
+    "estimate": 1330729.2999999938,
+    "truth": 1330564.0,
+    "relative_error": 0.0001242330320027899,
+    "relative_ci_half_width": 0.01098783628496635,
+    "success_or_nonempty_rate": 0.8666
+  },
+  "e4": [
+    {
+      "rows_per_table": 1000,
+      "walks": 20000,
+      "exact_count": 13220,
+      "exact_join_seconds": 0.04449490000115475,
+      "wander_seconds": 0.15302019999944605,
+      "microseconds_per_walk": 7.6510099999723025,
+      "estimate": 13086.200000000003,
+      "relative_error": 0.010121028744326585,
+      "relative_ci_half_width": 0.011788725994491805,
+      "success_rate": 0.84335,
+      "mean_cost": 9.9935
+    },
+    {
+      "rows_per_table": 5000,
+      "walks": 20000,
+      "exact_count": 63868,
+      "exact_join_seconds": 0.21229250000033062,
+      "wander_seconds": 0.16874939999979688,
+      "microseconds_per_walk": 8.437469999989844,
+      "estimate": 63940.499999999956,
+      "relative_error": 0.001135153754618218,
+      "relative_ci_half_width": 0.012208671075499857,
+      "success_rate": 0.86115,
+      "mean_cost": 10.0401
+    },
+    {
+      "rows_per_table": 20000,
+      "walks": 20000,
+      "exact_count": 259932,
+      "exact_join_seconds": 0.9183812999981456,
+      "wander_seconds": 0.18183659999704105,
+      "microseconds_per_walk": 9.091829999852052,
+      "estimate": 260894.00000000038,
+      "relative_error": 0.003700967945464115,
+      "relative_ci_half_width": 0.01220289501940529,
+      "success_rate": 0.85705,
+      "mean_cost": 10.08725
+    },
+    {
+      "rows_per_table": 80000,
+      "walks": 20000,
+      "exact_count": 1036604,
+      "exact_join_seconds": 3.6189142000002903,
+      "wander_seconds": 0.20071630000165896,
+      "microseconds_per_walk": 10.035815000082948,
+      "estimate": 1041623.9999999988,
+      "relative_error": 0.004842736474100848,
+      "relative_ci_half_width": 0.012194314018210152,
+      "success_rate": 0.86125,
+      "mean_cost": 10.07755
+    }
+  ],
+  "e5_selected_plan": "R2 -> R1 -> R0",
+  "e6_q3": {
+    "rows_customer": 120.0,
+    "rows_orders": 600.0,
+    "rows_lineitem": 1800.0,
+    "walks": 40000.0,
+    "exact_count": 392.0,
+    "exact_sum": 1868084.7007000004,
+    "estimated_sum": 1851647.5387519763,
+    "relative_error": 0.008798938261131737,
+    "ci_lower": 1832473.1172125128,
+    "ci_upper": 1870821.96029144,
+    "relative_ci_half_width": 0.010355330125293362,
+    "success_rate": 0.88665
+  },
+  "notes": [
+    "所有数字由本次运行生成",
+    "Ripple 为独立批次风格基线，不是 DBO",
+    "TPC-H mini 为合成模式数据，不是官方 dbgen 数据"
+  ]
+}

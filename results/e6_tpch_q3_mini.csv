@@ -1,0 +1,2 @@
+﻿rows_customer,rows_orders,rows_lineitem,walks,exact_count,exact_sum,estimated_sum,relative_error,ci_lower,ci_upper,relative_ci_half_width,success_rate
+120,600,1800,40000,392,1868084.7007000004,1851647.5387519763,0.008798938261131737,1832473.1172125128,1870821.96029144,0.010355330125293362,0.88665
