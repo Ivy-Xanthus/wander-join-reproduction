@@ -53,8 +53,11 @@ class WanderJoin:
 
             p(gamma) = 1/|起点候选集| × Π_i 1/d_i(parent)
 
-        其中 d_i 是应用该表选择谓词之前的全部等值连接候选数。因此代码先记录
-        ``raw_candidates`` 的长度，再做选择过滤；若顺序颠倒，权重会出错。
+        其中 d_i 是应用该表选择谓词之前的全部等值连接候选数。后续表必须先从
+        ``raw_candidates`` 中均匀抽样，再检查被抽中元组是否满足选择谓词；不满足时
+        将本次游走记为失败零值。这样实际抽样概率与这里累计的 ``probability`` 完全
+        一致。若先过滤再抽样，实际分母会变成过滤后的候选数，却仍使用原始度记录
+        权重，就会破坏 Horvitz–Thompson 估计的无偏性。
         """
         value_fn = value_fn or (lambda path: 1.0)
         path: dict[str, Row] = {}
@@ -79,22 +82,20 @@ class WanderJoin:
             parent_value = path[parent][parent_key]
             raw_candidates = self.index.lookup(table, child_key, parent_value)
             degree = len(raw_candidates)
-            cost += 1 + degree  # 一次哈希访问，加上检查候选及选择谓词的成本。
+            cost += 1 + degree  # 一次哈希访问及读取全部候选索引项的逻辑成本。
             if degree == 0:
                 return self._failure(value_fn, group_fn, path, cost, table)
 
-            # 选择概率由未过滤度 d 决定；若过滤后为空，这次游走仍以 0 计入。
+            # 先按原始连接度累计路径概率，再从同一原始候选集合均匀抽样。
             probability /= degree
-            predicate = self.query.selections.get(table)
-            if predicate is not None:
-                candidates = [row_id for row_id in raw_candidates
-                              if predicate(self.query.tables[table].rows[row_id])]
-            else:
-                candidates = raw_candidates
-            if not candidates:
-                return self._failure(value_fn, group_fn, path, cost, table)
-            row_id = self.rng.choice(candidates)
+            row_id = self.rng.choice(raw_candidates)
             path[table] = self.query.tables[table].rows[row_id]
+
+            # 原论文第 3.5 节：谓词作用于已经抽中的元组；不满足即失败并记零，
+            # 不能改成“只在满足谓词的候选中抽样”，也不能丢弃失败后重新抽样。
+            predicate = self.query.selections.get(table)
+            if predicate is not None and not predicate(path[table]):
+                return self._failure(value_fn, group_fn, path, cost, table)
 
         # 有环查询先沿生成树采样，再恢复并检查所有非树边。检查不额外改变
         # 概率：不满足时整条路径失败并记 0，满足时沿用生成树路径的权重。

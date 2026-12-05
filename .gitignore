@@ -11,3 +11,7 @@ reports/pdf-qa/
 *.db
 *.sqlite
 .DS_Store
+reports/.word-data/
+reports/.word-edit/
+reports/word-qa/
+~$*.docx

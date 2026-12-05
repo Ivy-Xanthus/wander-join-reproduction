@@ -46,7 +46,7 @@ def test_chain_every_plan_has_exact_unbiased_expectation(plan_id):
 
 
 def test_selection_weight_uses_degree_before_predicate():
-    """选择过滤发生在候选抽样前，权重分母仍须使用过滤前的连接度。"""
+    """谓词在候选抽样后检查，穷举分支概率仍使用过滤前的连接度。"""
     query = small_chain()
     query.selections["R2"] = lambda row: row["v"] >= 4
     truth = exact_aggregate(query, lambda path: path["R2"]["v"])
@@ -54,6 +54,34 @@ def test_selection_weight_uses_degree_before_predicate():
         count, total, _ = exhaustive_walk_expectation(query, plan, lambda path: path["R2"]["v"])
         assert count == pytest.approx(truth["count"])
         assert total == pytest.approx(truth["sum"])
+
+
+def test_selection_samples_raw_candidate_before_predicate():
+    """回归测试：后续表先按原始候选抽样，再执行选择谓词。
+
+    固定随机数生成器总是选择第一个候选。R2 的原始候选值为 2 和 4，谓词为
+    v>=4，因此正确实现会抽中 2 并失败；若错误地先过滤再抽样，则只会看到 4，
+    本测试就会错误地得到成功游走。
+    """
+    class FirstChoice:
+        def __init__(self):
+            self.seen = []
+
+        def choice(self, sequence):
+            self.seen.append(list(sequence))
+            return sequence[0]
+
+    query = small_chain()
+    query.selections["R2"] = lambda row: row["v"] >= 4
+    plan = next(p for p in generate_walk_plans(query)
+                if p.order == ("R0", "R1", "R2"))
+    rng = FirstChoice()
+    result = WanderJoin(query, plan, rng=rng).walk(lambda path: path["R2"]["v"])
+
+    assert not result.success
+    assert result.failed_at == "R2"
+    assert result.weight == 0 and result.value == 0
+    assert len(rng.seen[-1]) == 2  # 抽样时必须仍能看到两个原始候选。
 
 
 def test_failed_walk_is_zero_and_not_rejected():
