@@ -1,6 +1,6 @@
 # Wander Join：基于随机游走的在线聚合复现
 
-本项目使用 **Python** 复现 SIGMOD 2016 最佳论文 **Wander Join: Online Aggregation via Random Walks** 的核心算法，并提供中文详细注释、确定性正确性测试、合成数据、TPC-H 模式迷你数据、完整评估脚本和不超过 15 页的中文复现报告。
+本项目使用 **Python** 复现 SIGMOD 2016 最佳论文 **Wander Join: Online Aggregation via Random Walks** 的核心算法，并提供中文详细注释、确定性正确性测试、合成数据、TPC-H 模式迷你数据和完整评估脚本。不超过 15 页的中文复现报告保存在本地 `reports/` 目录，不纳入 GitHub 仓库。
 
 - 原论文作者：Feifei Li、Bin Wu、Ke Yi、Zhuoyue Zhao。
 - 发表信息：SIGMOD 2016，第 615–629 页。
@@ -47,15 +47,12 @@ wander-join-reproduction/
 │   ├── chain_small/          # 三表链，每表 100 行，合成
 │   └── tpch_q3_mini/         # 120/600/1800 行，TPC-H Q3 模式，合成
 ├── results/                  # 正式实验原始 CSV、汇总 JSON 和 PNG 图
-├── reports/
-│   ├── report.md             # 中文报告源文
-│   ├── build_report.py       # ReportLab PDF 构建脚本
-│   ├── Wander_Join_复现报告.docx  # 最新版 Word 复现报告
-│   └── Wander_Join_复现报告.pdf   # 内容同步的 PDF 版本
 ├── requirements.txt          # 实验依赖
-├── requirements-dev.txt      # 测试和报告依赖
+├── requirements-dev.txt      # 测试依赖
 └── pyproject.toml            # 可编辑安装与 pytest 配置
 ```
+
+中文 Word/PDF 报告、报告源文和 PDF 构建脚本保留在本地 `reports/` 目录，不纳入 GitHub 仓库。
 
 ## 3. 环境与依赖
 
@@ -142,7 +139,7 @@ python experiments/run_experiments.py --quick --output results-quick
 python scripts/run_all.py
 ```
 
-重新生成 PDF 报告：
+仅在保留本地 `reports/` 目录时，可重新生成 PDF 报告：
 
 ```bash
 python reports/build_report.py

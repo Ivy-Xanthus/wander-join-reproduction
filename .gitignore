@@ -6,12 +6,10 @@ __pycache__/
 build/
 dist/
 pdf-qa/
-reports/pdf-qa/
 # 默认提交小型数据、实验 CSV 和图；大型临时数据库不提交。
 *.db
 *.sqlite
 .DS_Store
-reports/.word-data/
-reports/.word-edit/
-reports/word-qa/
+# 中文报告及其编辑缓存仅保留在本地，不纳入 GitHub 仓库。
+reports/
 ~$*.docx
